@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Bot, Send, User as UserIcon } from 'lucide-react';
 import { assistantApi } from '../services/api';
@@ -26,6 +26,11 @@ export const AssistantPage: React.FC = () => {
   const [input, setInput] = useState('');
   const [useOllama, setUseOllama] = useState(true);
   const [loading, setLoading] = useState(false);
+  const bottomRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, loading]);
 
   const sendQuestion = async (question: string) => {
     if (!question.trim() || loading) return;
@@ -62,7 +67,7 @@ export const AssistantPage: React.FC = () => {
         <div>
           <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">AI Finance Assistant</h1>
           <p className="text-sm text-slate-500 mt-0.5">
-            Database-grounded natural-language analysis powered by local Ollama (`llama3.2:3b`).
+            Database-grounded natural-language analysis powered by local Ollama (llama3.2:3b).
           </p>
         </div>
         <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 px-3 py-2 rounded-lg">
@@ -124,6 +129,7 @@ export const AssistantPage: React.FC = () => {
               </div>
             </div>
           )}
+          <div ref={bottomRef} />
         </div>
 
         <form

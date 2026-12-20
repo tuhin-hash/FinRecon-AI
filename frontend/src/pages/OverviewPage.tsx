@@ -124,15 +124,15 @@ export const OverviewPage: React.FC = () => {
         ].map((card) => {
           const Icon = card.icon;
           return (
-            <div key={card.label} className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
-              <div className="flex items-start justify-between">
-                <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">{card.label}</p>
-                <div className={`h-8 w-8 rounded-lg flex items-center justify-center ${card.accent}`}>
+            <div key={card.label} className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm min-w-0">
+              <div className="flex items-start justify-between gap-2">
+                <p className="text-xs font-medium text-slate-500 uppercase tracking-wider leading-snug">{card.label}</p>
+                <div className={`h-8 w-8 rounded-lg flex items-center justify-center shrink-0 ${card.accent}`}>
                   <Icon className="h-4 w-4" />
                 </div>
               </div>
-              <p className="text-2xl font-semibold text-slate-900 mt-3 tabular-nums">{card.value}</p>
-              <p className="text-xs text-slate-500 mt-1 tabular-nums">{card.sub}</p>
+              <p className="text-xl xl:text-2xl font-semibold text-slate-900 mt-3 tabular-nums truncate" title={card.value}>{card.value}</p>
+              <p className="text-xs text-slate-500 mt-1 tabular-nums truncate">{card.sub}</p>
             </div>
           );
         })}

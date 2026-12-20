@@ -46,7 +46,7 @@ export const Layout: React.FC<LayoutProps> = ({ user, activePage, onSelectPage, 
   return (
     <div className="min-h-screen flex bg-slate-50">
       {/* Sidebar */}
-      <aside className="w-64 bg-navy-900 text-slate-200 flex flex-col shrink-0 border-r border-slate-800">
+      <aside className="w-64 bg-navy-900 text-slate-200 flex flex-col shrink-0 border-r border-slate-800 sticky top-0 h-screen">
         <div className="h-16 px-5 flex items-center gap-3 border-b border-slate-800">
           <div className="h-9 w-9 rounded-lg bg-brand-teal flex items-center justify-center shadow-sm">
             <Landmark className="h-5 w-5 text-white" />

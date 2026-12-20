@@ -133,7 +133,7 @@ export const AnomaliesPage: React.FC = () => {
                   <td className="px-4 py-3"><Badge value={r.severity} /></td>
                   <td className="px-4 py-3 font-medium text-slate-800 whitespace-nowrap">{r.reason_code}</td>
                   <td className="px-4 py-3 text-right tabular-nums font-semibold">{r.anomaly_score.toFixed(2)}</td>
-                  <td className="px-4 py-3 text-slate-600 max-w-md">{r.explanation}</td>
+                  <td className="px-3 py-3 text-slate-600 min-w-[260px] max-w-md">{r.explanation}</td>
                   <td className="px-4 py-3">
                     <select
                       value={r.review_status}
