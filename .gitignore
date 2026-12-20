@@ -1,0 +1,52 @@
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Python virtual environments & cache
+.venv/
+venv/
+env/
+.pip-cache/
+.tmp/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Generated data, uploads, reports & model binaries
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/synthetic/*
+!data/synthetic/.gitkeep
+data/reports/*
+!data/reports/.gitkeep
+data/models/*
+!data/models/.gitkeep
+*.joblib
+*.pkl
+*.pdf
+*.xlsx
+*.db
+*.sqlite3
+
+# Frontend (future phase)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

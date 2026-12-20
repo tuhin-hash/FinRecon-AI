@@ -1,0 +1,33 @@
+# Core API
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-multipart==0.0.20
+
+# Database
+SQLAlchemy==2.0.36
+alembic==1.14.0
+psycopg[binary]==3.2.3
+
+# Security
+PyJWT==2.10.1
+pwdlib[argon2]==0.2.1
+bcrypt==4.2.1
+
+# Data & ML
+pandas==2.2.3
+numpy==2.2.1
+scikit-learn==1.6.0
+joblib==1.4.2
+openpyxl==3.1.5
+
+# Reporting
+reportlab==4.2.5
+
+# HTTP client (for Ollama integration)
+httpx==0.28.1
+
+# Testing
+pytest==8.3.4
+pytest-cov==6.0.0

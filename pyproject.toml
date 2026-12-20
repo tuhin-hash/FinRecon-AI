@@ -1,0 +1,13 @@
+[project]
+name = "finrecon-ai"
+version = "0.1.0"
+description = "Intelligent Financial Reconciliation & Analytics Platform"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["backend"]
+addopts = "-v --tb=short"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
