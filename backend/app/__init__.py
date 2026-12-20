@@ -1,0 +1,1 @@
+"""FinRecon AI application package."""
