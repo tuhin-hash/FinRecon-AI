@@ -2,34 +2,52 @@
 
 **Intelligent Financial Reconciliation & Analytics Platform**
 
-FinRecon AI is a production-oriented fintech backend built with **FastAPI**, **SQLAlchemy 2.0**, **PostgreSQL**, **Scikit-learn (Isolation Forest)**, **Pandas**, **OpenPyXL**, **ReportLab**, and local **Ollama** AI integration.
+FinRecon AI is a production-oriented fintech platform combining a **FastAPI** backend, **SQLAlchemy 2.0 + Alembic** migrations, **PostgreSQL**, **Scikit-learn (Isolation Forest)** anomaly detection, **OpenPyXL / ReportLab** automated reporting, local **Ollama (`llama3.2:3b`)** AI assistance, and a **React + TypeScript + Vite + Tailwind CSS + Recharts + Framer Motion** enterprise dashboard.
 
-## Features
-- **Financial Data Import**: CSV/Excel ingestion with column aliasing, normalization, validation, deduplication, and batch audit history.
-- **Automated Reconciliation Engine**: Multi-stage matching (`exact`, `tolerance`, `reference`, `fuzzy`, `partial`, `unmatched`).
-- **ML & Rule-Based Anomaly Detection**: Isolation Forest + duplicate payment, frequency spike, and extreme z-score outlier rules with explainable scores. Flagged records are explicitly presented for review, never as confirmed fraud.
-- **Financial Analytics**: Real-time DB-backed volume, net cash flow, match rate, daily/monthly trends, and category breakdowns.
-- **Automated Reporting**: Exportable Excel (`.xlsx`) and PDF (`.pdf`) reconciliation reports with generation history.
-- **AI Finance Assistant**: Database-grounded natural-language Q&A via local Ollama (`llama3.2:3b`) with deterministic analytical fallback.
-- **Security**: Argon2 password hashing, JWT authentication, RBAC (`admin`, `analyst`, `auditor`, `viewer`), CORS allowlist, file validation, and audit logging.
+## Quickstart (All on D: Drive)
 
-## Quickstart
+### 1. Backend
 ```powershell
-# 1. Activate virtual environment (on D: drive)
-D:\FinRecon-AI\.venv\Scripts\Activate.ps1
-
-# 2. Configure environment
+Set-Location D:\FinRecon-AI
 Copy-Item .env.example .env
-# Edit .env with your PostgreSQL DATABASE_URL and strong SECRET_KEY
+# Edit .env with your PostgreSQL port (13 -> 5433, 14 -> 5434), password, and strong SECRET_KEY
 
-# 3. Generate synthetic datasets
+# Activate virtual environment
+.\.venv\Scripts\Activate.ps1
+
+# Apply Alembic migration to PostgreSQL
+alembic upgrade head
+
+# Generate synthetic bank/ledger datasets
 python database\seed\generate_synthetic_data.py --output-dir data\synthetic --count 240
 
-# 4. Run tests
+# Run tests
 pytest
 
-# 5. Start API server
-uvicorn app.main:app --app-dir backend --reload
+# Start FastAPI server
+uvicorn app.main:app --app-dir backend --reload --port 8000
 ```
 
-Interactive API docs are available at `http://localhost:8000/docs`.
+### 2. Local AI (Ollama)
+```powershell
+D:\Ollama\ollama.exe serve
+# Uses already-cached llama3.2:3b on http://127.0.0.1:11434
+```
+
+### 3. Frontend
+```powershell
+Set-Location D:\FinRecon-AI\frontend
+$env:npm_config_cache = "D:\npm-cache"
+npm install
+npm run dev   # http://localhost:5173 (proxies /api -> http://127.0.0.1:8000)
+```
+
+## Application Views
+1. **Login / Register** — Argon2 + JWT authentication with role selection
+2. **Executive Overview** — Live KPIs, daily/monthly cash-flow trends, anomaly severity ring, category bar chart
+3. **Data Imports** — Bank account creation, CSV/Excel upload, validation & duplicate history
+4. **Reconciliation Console** — Tolerance controls, session runs, filterable match/unmatched table
+5. **Anomaly Investigation** — Isolation Forest + rule-based outlier queue with review workflow
+6. **Reports Center** — Generate & download Excel (`.xlsx`) and PDF (`.pdf`) reports
+7. **AI Finance Assistant** — Database-grounded Q&A via Ollama `llama3.2:3b` with analytical fallback
+8. **Audit Trail** — Immutable activity log (Admin/Auditor)
